@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Class inheritance</h2>
+    <p id="r1"></p>
+    <p id="r2"></p>
+    <script>
+        class Car{
+            constructor(brand) {
+                this.name = brand;
+            }
+            favorite() {
+                return 'my favorite car is ' + this.name;
+            }
+        }
+        class car1 extends Car {
+            constructor(brand, model) {
+                super(brand); // to call the parent's constructor function
+                this.model = model;
+            }
+            show() {
+                return this.favorite() + ' and model is ' + this.model;
+            }
+        }
+        let objCar1 = new car1("BMW", "M4");
+        let objCar2 = new car1("AUDI", "A3 sports")
+        document.getElementById("r1").innerHTML = objCar1.show();
+        document.getElementById("r2").innerHTML = objCar2.show();
+    </script>
+</body>
+</html>
